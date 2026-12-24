@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reality-builder"
+version = "0.0.1"
+description = "Large-scale world reconstruction with 3D coding agents."
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "omegaconf",
+    "opencv-python-headless",
+    "pillow",
+    "pyproj",
+    "pyyaml",
+    "requests",
+    "shapely>=2.0",
+    "tifffile",
+]
+
+[project.optional-dependencies]
+agent = ["anthropic", "openai"]
+dev = ["jupyter", "pytest"]
+
+[project.scripts]
+wgit = "reality_builder.cli.world_git_cli:main"
+wtools = "reality_builder.cli.toolbox_cli:main"
+world-viewer = "reality_builder.viewer.viewer_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"reality_builder.agent" = ["system_prompt.md", "system_prompt_manager.md"]
+"reality_builder.viewer" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

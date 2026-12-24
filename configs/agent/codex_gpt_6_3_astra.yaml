@@ -1,0 +1,13 @@
+# A Codex session as the agent, on the user's Codex login: `codex exec` for the manager and the workers it starts, or the
+# terminal interface for a worker started by hand. A worker imports its usage from its session.
+backend: codex
+# Downloaded textures and models (one folder per asset with download.py and download.yaml); the agent
+# looks here first and adds what it downloads.
+asset_cache: ${oc.env:HOME}/Projects/data/reality_builder/assets
+model: gpt-6.3-astra
+effort: high
+# USD per million tokens; set to the account's actual rates before comparing costs.
+pricing:
+  input: 0.0
+  output: 0.0
+  cache_read: 0.0

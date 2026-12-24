@@ -1,0 +1,10 @@
+# Demo world for notebooks/demo.ipynb: the Ferry Building in San Francisco, built from scratch.
+name: demo
+world_dir: ${oc.env:HOME}/Projects/data/reality_builder/worlds/demo
+tiles_dir: ${oc.env:HOME}/Projects/data/reality_builder/worlds/demo/tiles
+workspace: ${oc.env:HOME}/Projects/data/reality_builder/workspaces/demo
+origin:
+  lon: -122.4194
+  lat: 37.7749
+# WGS84 west, south, east, north; covers tiles 9q8znb7 and 9q8znbe.
+pull_bbox: [-122.3940, 37.7950, -122.3934, 37.7962]

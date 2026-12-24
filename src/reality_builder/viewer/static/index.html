@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>RealityBuilder viewer</title>
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/viewer.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="importmap">
+{"imports": {"three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+             "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/",
+             "three-mesh-bvh": "https://unpkg.com/three-mesh-bvh@0.9.18/build/index.module.js",
+             "marked": "https://unpkg.com/marked@15.0.12/lib/marked.esm.js",
+             "dompurify": "https://unpkg.com/dompurify@3.2.6/dist/purify.es.mjs"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <rect x="1" y="1" width="9" height="9" rx="2.5" fill="#3157d5"/>
+      <rect x="12" y="1" width="9" height="9" rx="2.5" fill="#3157d5" opacity="0.45"/>
+      <rect x="1" y="12" width="9" height="9" rx="2.5" fill="#3157d5" opacity="0.45"/>
+      <rect x="12" y="12" width="9" height="9" rx="2.5" fill="#3157d5" opacity="0.2"/>
+    </svg>
+    <span class="product">RealityBuilder</span><span id="title"></span>
+  </div>
+  <div class="divider"></div>
+  <div class="group"><label for="source">Showing</label><select id="source"></select></div>
+  <div class="group">
+    <span id="selection-info" class="selection-info">No tiles selected</span>
+    <button id="load" class="primary" disabled>Load selection</button>
+    <button id="create" disabled>Create missing tiles</button>
+    <button id="clear">Clear</button>
+  </div>
+  <div class="group">
+    <div class="segmented">
+      <button id="mode-orbit" class="active" title="Orbit around a pivot (F toggles)">Orbit</button>
+      <button id="mode-walk" title="Walk on the ground with WASD (F)">Walk</button>
+      <button id="mode-fly" title="Fly freely with WASD (G switches walk and fly)">Fly</button>
+    </div>
+    <div class="segmented">
+      <button id="view-top">Top</button>
+      <button id="view-oblique">Oblique</button>
+    </div>
+  </div>
+  <div class="group">
+    <select id="samples" title="Cycles samples per pixel">
+      <option value="16">16 samples</option>
+      <option value="64" selected>64 samples</option>
+      <option value="256">256 samples</option>
+    </select>
+    <button id="render">Render view</button>
+  </div>
+  <span id="status"></span>
+</header>
+<main>
+  <section class="pane">
+    <div id="map"></div>
+    <div class="hint">Click or Shift-drag to select tiles. Outlines are workers' tiles, filled after a save.</div>
+  </section>
+  <section class="pane" id="view">
+    <canvas id="canvas"></canvas>
+    <div id="picked"></div>
+    <div id="crosshair" hidden></div>
+    <div class="hint" id="controls-hint"></div>
+  </section>
+  <aside id="panel">
+    <nav id="tabs">
+      <button class="active" data-tab="manager-tab">Manager <span class="count" id="pull-requests-count"></span></button>
+      <button data-tab="workers-tab">Workers <span class="count" id="workers-count"></span></button>
+      <button data-tab="activity-tab">Activity</button>
+    </nav>
+    <div class="tab" id="manager-tab">
+      <section id="pull-requests-section">
+        <h3 class="section-title">Pull requests</h3>
+        <div id="pull-requests"></div>
+      </section>
+      <div id="chat-log"></div>
+      <div id="chat-status" hidden><span class="dots"><span></span><span></span><span></span></span><span id="chat-status-text"></span>
+        <button id="chat-stop" class="small">Stop</button></div>
+      <form id="chat-form">
+        <textarea id="chat-input" rows="1" placeholder="Give the manager a goal…"></textarea>
+        <button id="chat-send" class="primary">Send</button>
+      </form>
+    </div>
+    <div class="tab" id="workers-tab" hidden><div id="workers"></div></div>
+    <div class="tab" id="activity-tab" hidden><div id="activity"></div></div>
+  </aside>
+</main>
+<div id="render-panel" hidden>
+  <div class="bar"><span id="render-info"></span><a id="render-open" target="_blank">Open full size</a>
+    <button id="render-close">Close</button></div>
+  <img id="render-image" alt="Cycles render of the current view">
+</div>
+<script type="module" src="/static/viewer.js"></script>
+</body>
+</html>

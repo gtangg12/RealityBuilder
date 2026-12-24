@@ -1,0 +1,7 @@
+# San Francisco world: one regional origin shared by every tile.
+name: sf
+world_dir: ${oc.env:HOME}/Projects/data/reality_builder/worlds/sf
+tiles_dir: ${oc.env:HOME}/Projects/data/reality_builder/worlds/sf/tiles
+origin:
+  lon: -122.4194
+  lat: 37.7749

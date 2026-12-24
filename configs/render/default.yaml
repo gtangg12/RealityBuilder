@@ -1,0 +1,26 @@
+# Blender executable; override with REALITY_BUILDER_BLENDER.
+blender: ${oc.env:REALITY_BUILDER_BLENDER,${oc.env:HOME}/data/reality_builder/blender/blender-4.5.18-linux-x64/blender}
+# Asset cache that scene code reads as tile.asset_cache (see src/reality_builder/cli/asset_cache.py);
+# scripts/run_workflow.py sets REALITY_BUILDER_ASSET_CACHE from the agent config.
+asset_cache: ${oc.env:REALITY_BUILDER_ASSET_CACHE,${oc.env:HOME}/Projects/data/reality_builder/assets}
+timeout_seconds: 1800
+settings:
+  device: GPU
+  samples: 64
+  # Photographed sky that lights the scene (scripts/download_sky.py). Without the file, a physical
+  # sky and a sun lamp light it.
+  sky_image: ${asset_cache}/polyhaven/kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_8k.hdr
+  sky_image_strength: 1.0
+  sun_azimuth: 215.0    # degrees clockwise from north
+  sun_elevation: 48.0   # degrees above the horizon, as in the sky image
+  sun_strength: 4.0     # of the sun lamp
+  sky_strength: 0.15    # of the physical sky
+  look: AgX - High Contrast
+  exposure: 0.35        # stops above the automatic exposure
+  # Aerial haze: distant geometry blends toward the horizon color of the sky image, or toward
+  # haze_color x haze_brightness, which matches the physical sky.
+  haze_color: "#b6c2cb"
+  haze_brightness: 1.7
+  haze_strength: 0.7
+  haze_start: 150.0     # meters from the camera
+  haze_depth: 6000.0
